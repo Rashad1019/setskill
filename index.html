@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Claude skills</title>
+<meta name="claude:search" content="A guide to every skill installed in one person's Claude Code setup: what each skill does, whether it is worth keeping, and how much it costs Claude's memory. A clean Swiss-style reference page with a bar chart of memory use by group and a searchable, filterable table. Also called a skills inventory, skill audit or cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#dcdcdc,#2c2c2c);--soft:light-dark(#f3f3f3,#1a1a1a);--red:#e4002b;--keep:light-dark(#111,#f2f2f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-weight:800;font-stretch:112%;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px);max-width:20ch}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--grey);margin-top:16px}
+header.band{border-top:10px solid var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+.fig b{display:block;font-weight:800;font-stretch:112%;font-size:clamp(40px,6vw,64px);line-height:1}
+.fig span{display:block;color:var(--grey);font-size:15px;margin-top:4px}
+.fig.red b{color:var(--red)}
+.chart{border-top:3px solid var(--ink);padding-top:14px}
+.chart h3{font-size:15px;font-weight:700;margin:0 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin-bottom:10px;font-size:15px}
+.bar{height:22px;background:var(--soft)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.row.own .bar i{background:var(--red)}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--grey);margin-top:10px}
+.todo{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:8px}
+.step{border-top:3px solid var(--ink);padding-top:12px}
+.step.r{border-color:var(--red)}
+.step h3{margin:0 0 6px;font-size:18px}
+.step p{font-size:15px;margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 18px}
+.tools input{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);min-height:44px;flex:1 1 220px;max-width:340px}
+.tools button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.count{color:var(--grey);font-size:15px;margin-left:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;border-bottom:3px solid var(--ink);padding:8px 10px 8px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+th.n{text-align:right}
+.nm{font-weight:700}
+.grp{color:var(--grey);font-size:13px;display:block}
+.v{font-weight:700;white-space:nowrap}
+.v.keep::before{content:"";display:inline-block;width:10px;height:10px;background:var(--ink);margin-right:6px}
+.v.opt::before{content:"";display:inline-block;width:10px;height:10px;border:2px solid var(--ink);margin-right:6px}
+.v.skip{color:var(--red)}
+.v.skip::before{content:"";display:inline-block;width:10px;height:10px;background:var(--red);margin-right:6px}
+.v.built{color:var(--grey);font-weight:400}
+.why{display:block;color:var(--grey);font-size:13px;font-weight:400;white-space:normal;margin-top:2px}
+.heavy{color:var(--red);font-weight:700}
+footer{color:var(--grey);font-size:13px;border-top:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--grey)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.8em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>None of your 75 skills slow Claude Code down</h1>
+<p class="lede">A skill keeps only its one-line description in Claude's memory. The full instructions load only when the skill runs. All 75 descriptions together take about 9,000 tokens, under 1% of Claude's 1 million-token memory.</p>
+
+<div class="hero">
+<div class="figs">
+<div class="fig"><b>75</b><span>skills in the desktop app (71 in a plain terminal)</span></div>
+<div class="fig red"><b>33</b><span>are your own; the rest come with Claude Code or Anthropic's pack</span></div>
+<div class="fig"><b>~9k</b><span>tokens always in memory (est.), about 0.9% of the 1M context</span></div>
+<div class="fig red"><b>5</b><span>you likely don't need, plus 1 that can switch on when you don't want it</span></div>
+</div>
+
+<div class="chart">
+<h3>Memory each group uses all the time (est. tokens)</h3>
+<div id="groups"></div>
+<p class="note">Red is your own skills. Estimates are characters divided by 4. Run /context in Claude Code for the exact live number.</p>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band todo">
+<div class="wrap">
+<h2>What's worth doing</h2>
+<div class="steps">
+<div class="step r"><h3>Turn off 5 you don't use</h3><p>android-widget-builder, brand-guidelines, internal-comms, slack-gif-creator and algorithmic-art have never been used and don't fit your work. Turn them off on claude.ai under Settings, Skills.</p></div>
+<div class="step r"><h3>Watch the grammar skill</h3><p>professional-grammar-assistant tells Claude to proofread any text you paste unless you say otherwise. If Claude starts correcting text you only wanted read, turn it off.</p></div>
+<div class="step"><h3>Leave the rest</h3><p>Nothing here is heavy enough to matter. A skill you never use costs a few dozen tokens and does nothing until you call it.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Every skill, one line each</h2>
+<p class="note" style="margin-bottom:6px">"Always in memory" is the description's size. "When it runs" is the full instructions, loaded only when the skill is used. Uses are counted in Claude Code on this computer since install.</p>
+<div class="tools" role="group" aria-label="Filter skills">
+<input id="q" type="search" placeholder="Search skills" aria-label="Search skills">
+<button type="button" data-f="all" aria-pressed="true">All</button>
+<button type="button" data-f="keep" aria-pressed="false">Keep</button>
+<button type="button" data-f="opt" aria-pressed="false">Optional</button>
+<button type="button" data-f="skip" aria-pressed="false">Not needed</button>
+<button type="button" data-f="built" aria-pressed="false">Built in</button>
+<span class="count" id="count"></span>
+</div>
+<div class="scroll">
+<table class="stack" id="list">
+<thead><tr><th>Skill</th><th>What it does</th><th>Do you need it?</th><th class="n">Always in memory</th><th class="n">When it runs</th><th class="n">Uses</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>Checked on December 20, 2026 from a fresh Claude Code session. Token figures are estimates (characters divided by 4); built-in skill sizes are estimated from their descriptions. Skills from claude.ai are turned off on claude.ai, not on this computer.</p>
+</div>
+</footer>
+
+<script>
+{
+const G={own:"Your own, on this computer",cai:"Your own, from claude.ai",plug:"Plugin you installed",pack:"Anthropic's skill pack",built:"Built into Claude Code",app:"Desktop app only"};
+const S=[
+["ask-the-board","own","Asks your personal board of advisers for their views on a career, business, AI or money decision.","keep","Your own advisor board.",44,954,3],
+["improve-board","own","Saves a correction you made into the ask-the-board files so it sticks.","keep","Pairs with ask-the-board.",74,621,0],
+["investment-council","own","Runs a five-member council on a stock, ETF or crypto and gives one buy, sell or wait verdict.","keep","Your main investing tool.",162,1690,1],
+["trader-alerts","own","Rings when a price target, stop or the opening bell hits, using free delayed quotes.","keep","Part of your trading chain.",167,1452,0],
+["trader-analyst","own","Reads a company's earnings straight from SEC filings and sums up what changed.","keep","Part of your trading chain.",160,1178,0],
+["trader-broker","own","Places approved orders through your broker, only after your explicit yes.","keep","The safety step before any trade.",191,2124,0],
+["trader-budget","own","Sizes each position to your budget, cash buffer and per-stock cap.","keep","Part of your trading chain.",166,1402,0],
+["trader-copycat","own","Rebuilds a famous investor's portfolio from their quarterly SEC filing.","keep","You've used it.",164,1906,2],
+["trader-news","own","Watches news and SEC filings for the stocks you hold and shows only what's new.","keep","You've used it.",147,1214,1],
+["trader-pelosi","own","Tracks stock trades members of Congress disclose and flags ones in stocks you hold.","keep","Part of your trading chain.",175,1811,0],
+["trader-rebalance","own","Brings your portfolio back to its target weights when it drifts.","keep","Part of your trading chain.",163,1315,0],
+["trader-risk","own","Checks every proposed order against your limits and blocks anything over them.","keep","The safety check before any trade.",160,1334,0],
+["trader-screener","own","Checks a list of companies against your rules and ranks the ones that pass.","keep","Part of your trading chain.",147,1157,0],
+["trader-tax","own","Tracks cost-basis lots, gains and losses, wash sales and tax-loss harvesting.","keep","Part of your trading chain.",159,1377,0],
+["decision-council","cai","Stress-tests a big decision with a panel of expert viewpoints and a final recommendation.","opt","Overlaps ask-the-board.",42,2371,0],
+["eli5","cai","Makes dead-simple visual explainers with big pictures and few words.","opt","Handy now and then.",18,138,1],
+["improve-system","cai","Saves a lesson from a correction into your preferences, a skill or project instructions.","keep","Keeps fixes from repeating.",92,820,3],
+["newsletter-ideation","cai","Brainstorms 5 to 7 fresh newsletter angles and can turn them into X posts.","opt","Only if you write a newsletter. One of the larger descriptions.",246,1775,0],
+["nfl-bet-research","cai","Researches NFL game bets and player props with this season's stats only.","keep","You use it.",46,7260,1],
+["notebooklm","cai","Runs NotebookLM for you: notebooks, sources, summaries, podcasts and quizzes.","keep","Keep if you use NotebookLM.",146,1639,0],
+["professional-grammar-assistant","cai","Proofreads text for grammar, spelling and spacing. Set to proofread any text you paste by default.","opt","Can switch on when you only wanted text read.",167,679,0],
+["prompt-master","cai","Writes a ready-to-paste prompt for another AI tool, such as an image or video generator.","keep","You chose to keep it.",47,5677,0],
+["prompting-pattern-library","cai","Reference on prompting patterns, for teaching or writing about prompts. Written for 2025 models.","opt","Dated; prompt-master covers the practical side.",91,2214,0],
+["remote-no-phone-jobs","cai","Finds fresh remote job listings with no phone duties.","opt","Keep while job hunting.",155,1354,0],
+["resume-builder","cai","Writes, reviews and tailors resumes, including for applicant tracking systems.","opt","Keep while job hunting.",72,3938,0],
+["strict-ats-resume-evaluator-vault-edition","cai","Scores a resume line by line against a job description with a 94% pass mark.","opt","Keep while job hunting.",38,609,0],
+["viral-x-posts","cai","Writes catchy X (Twitter) posts and threads.","opt","Only if you post on X.",112,1805,0],
+["character-locker","cai","Higgsfield: saves a video actor's face, outfit and style for reuse.","keep","You chose to keep the Higgsfield set.",114,1506,0],
+["ig-carousel","cai","Higgsfield: makes Instagram carousel posts.","keep","Part of the Higgsfield set.",108,1621,0],
+["overnight-content","cai","Higgsfield: schedules ad making overnight so finished ads are ready in the morning.","keep","Part of the Higgsfield set.",108,1635,0],
+["product-to-ad","cai","Higgsfield: turns a product photo into a finished video ad.","keep","Part of the Higgsfield set.",158,1996,0],
+["setup-higgsfield-project","cai","Higgsfield: sets the defaults for a video project folder.","keep","Part of the Higgsfield set.",124,1520,0],
+["url-to-ad","cai","Higgsfield: turns a product web page into a finished video ad.","keep","Part of the Higgsfield set.",120,1413,0],
+["frontend-design","plug","Design guidance so web pages and apps look distinctive rather than generic.","keep","Your most-used skill.",35,0,9],
+["algorithmic-art","pack","Makes generative art with code (p5.js).","skip","Not part of your work.",81,4933,0],
+["android-widget-builder","pack","Builds a Home Screen widget for the Claude app on Android.","skip","Only for Android phones.",186,12495,0],
+["brand-guidelines","pack","Applies Anthropic's own brand colours and fonts.","skip","For Anthropic's brand, not yours.",59,558,0],
+["built-in-browser","pack","Lets Claude use the browser pane inside the desktop app.","keep","You've used it.",204,1746,1],
+["canvas-design","pack","Makes posters and visual art as PNG or PDF.","opt","Occasional use.",72,2984,0],
+["chrome-browser","pack","Lets Claude work in your own Chrome through the extension.","opt","Keep if you use Claude in Chrome.",187,1466,0],
+["computer-use","pack","Lets Claude see your screen and click and type in Mac apps.","keep","You've used it.",234,3238,1],
+["deep-research","pack","Researches a topic across many sources and writes a full report.","keep","Useful for stock and AI research.",142,3275,0],
+["docs","pack","Creates shareable documents on claude.ai that export to Word, PDF or Google Docs.","keep","Default way to make a document.",251,310,0],
+["docx","pack","Creates and edits Word files.","keep","Needed for Word files.",233,2324,0],
+["google-workspace","pack","Creates and edits Google Docs, Sheets and Slides in your Drive.","keep","You have Google Drive connected.",239,4291,0],
+["import-memory","pack","Imports memories exported from another AI assistant.","opt","A one-time job.",34,2651,0],
+["internal-comms","pack","Writes company newsletters, status reports and leadership updates.","skip","For company communications.",82,377,0],
+["iphone-widget-builder","pack","Builds a Home or Lock Screen widget for the Claude app on iPhone.","opt","Only if you want a phone widget.",203,10993,0],
+["mcp-builder","pack","Guide to building MCP servers, the connectors that link Claude to other services.","opt","Only if you build connectors.",69,2778,0],
+["morning","pack","Builds or schedules your morning brief.","opt","Try it once to see if you like it.",84,4487,0],
+["pdf","pack","Reads, merges, splits, fills and creates PDF files.","keep","Needed for PDFs.",109,2005,0],
+["pptx","pack","Creates and edits PowerPoint files.","keep","Needed for PowerPoint files.",240,7250,0],
+["skill-creator","pack","Builds, edits and tests skills.","keep","You build your own skills.",79,9536,1],
+["slack-gif-creator","pack","Makes animated GIFs sized for Slack.","skip","Not part of your work.",56,1960,0],
+["theme-factory","pack","Applies a ready-made colour and font theme to a page or deck.","opt","Occasional use.",65,781,0],
+["xlsx","pack","Creates, reads and edits Excel and CSV files.","keep","Needed for spreadsheets.",237,2645,0],
+["claude-api","built","Reference for building apps on the Claude API, plus audits like the ones run today.","built","Built in. The largest description here.",330,0,0],
+["claude-approvals","built","Sets up review rules for pull requests that Claude approves on GitHub.","built","Built in.",80,0,0],
+["code-review","built","Reviews code changes for bugs.","built","Built in. Large description.",300,0,2],
+["dataviz","built","Design rules for charts and dashboards.","built","Built in.",200,0,0],
+["eval-builder","built","Tests code review or approval rules against a project's history.","built","Built in.",40,0,0],
+["fewer-permission-prompts","built","Pre-approves read-only commands you keep getting asked about.","built","Built in.",40,0,0],
+["init","built","Writes a CLAUDE.md file describing a project.","built","Built in.",12,0,0],
+["keybindings-help","built","Changes Claude Code's keyboard shortcuts.","built","Built in.",40,0,0],
+["loop","built","Repeats a task on a timer.","built","Built in.",70,0,0],
+["plugin-authoring","built","Builds mods: themes, panels, status lines and hooks for Claude Code.","built","Built in.",60,0,0],
+["run","built","Starts a project's app so you can see a change working.","built","Built in.",70,0,0],
+["schedule","built","Schedules cloud agents to run on a timer or at a set time.","built","Built in.",80,0,0],
+["security-review","built","Reviews pending code changes for security problems.","built","Built in.",12,0,0],
+["simplify","built","Cleans up changed code for reuse and simplicity.","built","Built in.",30,0,0],
+["update-config","built","Changes Claude Code's settings, permissions and automatic actions.","built","Built in.",150,0,0],
+["artifact-design","app","Design rules for pages Claude publishes, like this one.","built","Comes with the desktop app.",30,0,0],
+["artifact-diagramming","app","Draws diagrams on published pages.","built","Comes with the desktop app.",30,0,0],
+["artifact-capabilities","app","Adds interactive features to published pages, such as saved data.","built","Comes with the desktop app.",110,0,1],
+["computer-use (desktop)","app","Controls native Mac apps with screenshots, mouse and keyboard.","built","Comes with the desktop app.",70,0,0]
+];
+const V={keep:"Keep",opt:"Optional",skip:"Not needed",built:"Built in"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n.toLocaleString("en-US");
+
+const order=["own","cai","pack","plug","built","app"];
+const sums=order.map(g=>[g,S.filter(s=>s[1]===g).reduce((a,s)=>a+s[5],0),S.filter(s=>s[1]===g).length]);
+const max=Math.max(...sums.map(s=>s[1]));
+document.getElementById("groups").innerHTML=sums.map(([g,t,c])=>`<div class="row ${g==="own"||g==="cai"?"own":""}"><span>${esc(G[g])} <span class="grp">${c} skills</span></span><div class="bar"><i style="width:${(t/max*100).toFixed(1)}%"></i></div><em>${fmt(t)}</em></div>`).join("");
+
+const tb=document.querySelector("#list tbody"),q=document.getElementById("q"),cnt=document.getElementById("count");
+let f="all";
+const draw=()=>{
+const t=q.value.trim().toLowerCase();
+const rows=S.filter(s=>(f==="all"||s[3]===f)&&(!t||(s[0]+" "+s[2]+" "+G[s[1]]).toLowerCase().includes(t)));
+tb.innerHTML=rows.map(s=>`<tr><td><span class="nm">${esc(s[0])}</span><span class="grp">${esc(G[s[1]])}</span></td><td>${esc(s[2])}</td><td><span class="v ${s[3]}">${V[s[3]]}</span><span class="why">${esc(s[4])}</span></td><td class="n ${s[5]>=230?"heavy":""}">~${fmt(s[5])}</td><td class="n">${s[6]?"~"+fmt(s[6]):"—"}</td><td class="n">${s[7]}</td></tr>`).join("");
+cnt.textContent=rows.length+" of "+S.length;
+};
+document.querySelectorAll(".tools button").forEach(b=>b.addEventListener("click",()=>{f=b.dataset.f;document.querySelectorAll(".tools button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw();}));
+q.addEventListener("input",draw);
+addEventListener("claude:export",e=>e.detail.setRows("#list",S.map(s=>({Skill:s[0],Group:G[s[1]],"What it does":s[2],"Do you need it?":V[s[3]]+" — "+s[4],"Always in memory (est. tokens)":s[5],"When it runs (est. tokens)":s[6]||"",Uses:s[7]}))));
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
